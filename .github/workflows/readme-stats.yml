@@ -23,47 +23,35 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Fetch the original renderer
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-        with:
-          repository: anuraghazra/github-readme-stats
-          ref: 54a7985aeefda00d5eadb55b80c17c7f976c37d2
-          path: upstream
-          persist-credentials: false
-
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version: "24"
-          package-manager-cache: false
-
-      - name: Install locked production dependencies
-        working-directory: upstream
-        run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
-
-      - name: Generate the English stats card
-        working-directory: upstream
+      - name: Fetch and validate the original English stats card
         env:
-          PAT_1: ${{ github.token }}
           STATS_USERNAME: ${{ github.repository_owner }}
+        shell: bash
         run: |
-          node --input-type=module <<'JS'
-          import { writeFileSync } from 'node:fs';
-          import stats from './api/index.js';
+          set -euo pipefail
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --retry 3 --retry-max-time 90 --max-time 25 --max-filesize 131072 \
+            --get --data-urlencode "username=$STATS_USERNAME" \
+            --data-urlencode "locale=en" --data-urlencode "cache_seconds=43200" \
+            https://github-readme-stats.vercel.app/api --output stats.svg
 
-          const svg = await stats(
-            { query: { username: process.env.STATS_USERNAME, locale: 'en' } },
-            { setHeader() {}, send(body) { return body; } },
-          );
-          const required = ['card-title', 'stars', 'commits', 'prs', 'issues'];
-          if (
-            typeof svg !== 'string' ||
-            !svg.trimStart().startsWith('<svg') ||
-            !required.every((id) => svg.includes('data-testid="' + id + '"'))
-          ) {
-            throw new Error('The renderer did not return a valid stats card.');
-          }
-          writeFileSync('../stats.svg', svg);
-          JS
+          python3 - <<'PY'
+          from xml.etree import ElementTree
+
+          svg = ElementTree.parse("stats.svg").getroot()
+          required = {"card-title", "stars", "commits", "prs", "issues"}
+          markers = {node.get("data-testid") for node in svg.iter()}
+          if svg.tag != "{http://www.w3.org/2000/svg}svg" or not required <= markers:
+              raise SystemExit("The endpoint did not return a valid stats card.")
+          for node in svg.iter():
+              if node.tag.rsplit("}", 1)[-1].lower() in {"script", "foreignobject"}:
+                  raise SystemExit("Unexpected active content in the stats card.")
+              for attr, value in node.attrib.items():
+                  name = attr.rsplit("}", 1)[-1].lower()
+                  if name.startswith("on") or (name == "href" and not value.startswith("#")):
+                      raise SystemExit("Unexpected active attribute in the stats card.")
+          print("Validated the GitHub Readme Stats SVG.")
+          PY
 
       - name: Save the validated SVG
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
