@@ -15,4 +15,8 @@
     src="./profile/afdian.png" alt="Support zxsos on Afdian" width="24" height="24" align="middle"></a>
 </p>
 
-[Contact me on Telegram](https://t.me/Message2xin_bot)
+<p>
+  <a href="https://t.me/Message2xin_bot" title="Message me on Telegram"><img
+    src="./profile/telegram.svg" alt="Open @Message2xin_bot on Telegram" width="24" height="24" align="middle"></a>&ensp;
+  Message me on Telegram
+</p>
