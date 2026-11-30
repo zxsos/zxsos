@@ -1,10 +1,17 @@
 <p>
-  <img align="top" src="./profile/stats.svg" alt="GitHub stats for zxsos" width="425">
-  <img align="top" src="./profile/top-languages.svg" alt="Top languages in zxsos's public repositories" width="300">
+  <picture>
+    <img align="top" src="./profile/stats.svg" alt="GitHub stats for zxsos" width="425">
+  </picture>
+  <picture>
+    <img align="top" src="./profile/top-languages.svg" alt="Top languages in zxsos's public repositories" width="300">
+  </picture>
 </p>
 
 <p>
   <a href="https://ko-fi.com/zxsos" title="Support zxsos on Ko-fi">
     <img src="./profile/ko-fi.svg" alt="Support zxsos on Ko-fi" width="22">
+  </a>
+  <a href="https://afdian.com/a/zxsos" title="Support zxsos on Afdian">
+    <img src="./profile/afdian.png" alt="Support zxsos on Afdian" width="22">
   </a>
 </p>
