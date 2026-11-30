@@ -8,10 +8,9 @@
 </p>
 
 <p>
-  <a href="https://ko-fi.com/zxsos" title="Support zxsos on Ko-fi">
-    <img src="./profile/ko-fi.svg" alt="Support zxsos on Ko-fi" width="22">
-  </a>
-  <a href="https://afdian.com/a/zxsos" title="Support zxsos on Afdian">
-    <img src="./profile/afdian.png" alt="Support zxsos on Afdian" width="22">
-  </a>
+  Buy me a coffee<br>
+  <a href="https://ko-fi.com/zxsos" title="Support zxsos on Ko-fi"><img
+    src="./profile/ko-fi.svg" alt="Support zxsos on Ko-fi" width="24" height="24" align="middle"></a>&ensp;
+  <a href="https://afdian.com/a/zxsos" title="Support zxsos on Afdian"><img
+    src="./profile/afdian.png" alt="Support zxsos on Afdian" width="24" height="24" align="middle"></a>
 </p>
