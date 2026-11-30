@@ -1,0 +1,106 @@
+name: Update GitHub stats card
+
+on:
+  schedule:
+    - cron: "17 0 * * *" # 08:17 Asia/Shanghai
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/readme-stats.yml
+      - README.md
+      - profile/stats.svg
+
+permissions:
+  contents: read
+
+concurrency:
+  group: readme-stats-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render and validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch the original renderer
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: anuraghazra/github-readme-stats
+          ref: 54a7985aeefda00d5eadb55b80c17c7f976c37d2
+          path: upstream
+          persist-credentials: false
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Install locked production dependencies
+        working-directory: upstream
+        run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+
+      - name: Generate the English stats card
+        working-directory: upstream
+        env:
+          PAT_1: ${{ github.token }}
+          STATS_USERNAME: ${{ github.repository_owner }}
+        run: |
+          node --input-type=module <<'JS'
+          import { writeFileSync } from 'node:fs';
+          import stats from './api/index.js';
+
+          const svg = await stats(
+            { query: { username: process.env.STATS_USERNAME, locale: 'en' } },
+            { setHeader() {}, send(body) { return body; } },
+          );
+          const required = ['card-title', 'stars', 'commits', 'prs', 'issues'];
+          if (
+            typeof svg !== 'string' ||
+            !svg.trimStart().startsWith('<svg') ||
+            !required.every((id) => svg.includes('data-testid="' + id + '"'))
+          ) {
+            throw new Error('The renderer did not return a valid stats card.');
+          }
+          writeFileSync('../stats.svg', svg);
+          JS
+
+      - name: Save the validated SVG
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: github-stats-card
+          path: stats.svg
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    name: Update the README image
+    needs: render
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: github-stats-card
+
+      - name: Update the SVG if it changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/contents/profile/stats.svg"
+          previous=$(gh api "$endpoint?ref=main" --jq .sha)
+          if [[ "$previous" == "$(git hash-object stats.svg)" ]]; then
+            echo "Stats card unchanged."
+            exit 0
+          fi
+          gh api --method PUT "$endpoint" \
+            --field branch=main \
+            --field sha="$previous" \
+            --field message="Refresh GitHub stats card" \
+            --field content="$(base64 -w 0 stats.svg)" \
+            --jq '.commit.sha'
