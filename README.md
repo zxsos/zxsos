@@ -14,3 +14,5 @@
   <a href="https://afdian.com/a/zxsos" title="Support zxsos on Afdian"><img
     src="./profile/afdian.png" alt="Support zxsos on Afdian" width="24" height="24" align="middle"></a>
 </p>
+
+[Contact me on Telegram](https://t.me/Message2xin_bot)
