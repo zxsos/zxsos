@@ -7,8 +7,11 @@ on:
   pull_request:
     paths:
       - .github/workflows/readme-stats.yml
+      - .github/scripts/update-profile-cards.py
       - README.md
       - profile/stats.svg
+      - profile/top-languages.svg
+      - profile/ko-fi.svg
 
 permissions:
   contents: read
@@ -23,46 +26,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Fetch and validate the original English stats card
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Generate both theme-aware cards
         env:
           STATS_USERNAME: ${{ github.repository_owner }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
-            --retry 3 --retry-max-time 90 --max-time 25 --max-filesize 131072 \
-            --get --data-urlencode "username=$STATS_USERNAME" \
-            --data-urlencode "locale=en" --data-urlencode "cache_seconds=43200" \
-            https://github-readme-stats.vercel.app/api --output stats.svg
+        run: python3 .github/scripts/update-profile-cards.py --username "$STATS_USERNAME" --output-dir cards
 
-          python3 - <<'PY'
-          from xml.etree import ElementTree
-
-          svg = ElementTree.parse("stats.svg").getroot()
-          required = {"card-title", "stars", "commits", "prs", "issues"}
-          markers = {node.get("data-testid") for node in svg.iter()}
-          if svg.tag != "{http://www.w3.org/2000/svg}svg" or not required <= markers:
-              raise SystemExit("The endpoint did not return a valid stats card.")
-          for node in svg.iter():
-              if node.tag.rsplit("}", 1)[-1].lower() in {"script", "foreignobject"}:
-                  raise SystemExit("Unexpected active content in the stats card.")
-              for attr, value in node.attrib.items():
-                  name = attr.rsplit("}", 1)[-1].lower()
-                  if name.startswith("on") or (name == "href" and not value.startswith("#")):
-                      raise SystemExit("Unexpected active attribute in the stats card.")
-          print("Validated the GitHub Readme Stats SVG.")
-          PY
-
-      - name: Save the validated SVG
+      - name: Save the validated cards
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
-          name: github-stats-card
-          path: stats.svg
+          name: profile-stats-cards
+          path: |
+            cards/stats.svg
+            cards/top-languages.svg
           if-no-files-found: error
           retention-days: 3
 
   publish:
-    name: Update the README image
+    name: Update the README images
     needs: render
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
@@ -70,25 +54,29 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: main
+          persist-credentials: false
+
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
-          name: github-stats-card
+          name: profile-stats-cards
+          path: ${{ runner.temp }}/profile-stats-cards
 
-      - name: Update the SVG if it changed
+      - name: Commit both cards together if either changed
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          endpoint="repos/$GITHUB_REPOSITORY/contents/profile/stats.svg"
-          previous=$(gh api "$endpoint?ref=main" --jq .sha)
-          if [[ "$previous" == "$(git hash-object stats.svg)" ]]; then
-            echo "Stats card unchanged."
+          install -m 0644 "$RUNNER_TEMP/profile-stats-cards/stats.svg" profile/stats.svg
+          install -m 0644 "$RUNNER_TEMP/profile-stats-cards/top-languages.svg" profile/top-languages.svg
+          git add profile/stats.svg profile/top-languages.svg
+          if git diff --cached --quiet; then
+            echo "Profile cards unchanged."
             exit 0
           fi
-          gh api --method PUT "$endpoint" \
-            --field branch=main \
-            --field sha="$previous" \
-            --field message="Refresh GitHub stats card" \
-            --field content="$(base64 -w 0 stats.svg)" \
-            --jq '.commit.sha'
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Refresh GitHub profile cards'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
