@@ -10,12 +10,12 @@
 <p>
   Buy me a coffee<br>
   <a href="https://ko-fi.com/zxsos" title="Support zxsos on Ko-fi"><img
-    src="./profile/ko-fi.svg" alt="Support zxsos on Ko-fi" width="24" height="24" align="middle"></a>&ensp;<span>Ko-fi</span><br>
+    src="./profile/ko-fi.svg" alt="Support zxsos on Ko-fi" width="24" height="24" align="middle"></a>&ensp;
   <a href="https://afdian.com/a/zxsos" title="Support zxsos on Afdian"><img
-    src="./profile/afdian.png" alt="Support zxsos on Afdian" width="24" height="24" align="middle"></a>&ensp;<span>Afdian</span>
+    src="./profile/afdian.png" alt="Support zxsos on Afdian" width="24" height="24" align="middle"></a>
 </p>
 
 <p>
   <a href="https://t.me/Message2xin_bot" title="Message me on Telegram"><img
-    src="./profile/telegram.svg" alt="Open @Message2xin_bot on Telegram" width="24" height="24" align="middle"></a>&ensp;<span>Message me on Telegram</span>
+    src="./profile/telegram.svg" alt="Open @Message2xin_bot on Telegram" width="24" height="24" align="middle"></a>&ensp;<span>Telegram</span>
 </p>
