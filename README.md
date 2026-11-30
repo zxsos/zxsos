@@ -1,6 +1,5 @@
 ## Hi  👋 
 
-<img src="share/line.gif" height="20" width="100%" alt="line">  
 <picture>  
     <source media="(prefers-color-scheme: dark)"  
             srcset="https://raw.githubusercontent.com/zxsos/zxsos/output/snake-dark.svg"/>  
@@ -8,9 +7,3 @@
             srcset="https://raw.githubusercontent.com/zxsos/zxsos/output/snake.svg"/>  
     <img alt="github-snake" src="https://raw.githubusercontent.com/zxsos/zxsos/output/snake.svg"/>
 </picture>  
-
-
-
-</div>
-<img src="share/line.gif" height="20" width="100%" alt="line">  
-
