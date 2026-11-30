@@ -1,10 +1,6 @@
 <p>
-  <a href="https://github.com/anuraghazra/github-readme-stats">
-    <img align="top" src="./profile/stats.svg" alt="GitHub stats for zxsos" width="425">
-  </a>
-  <a href="https://github.com/anuraghazra/github-readme-stats#top-languages-card">
-    <img align="top" src="./profile/top-languages.svg" alt="Top languages in zxsos's public repositories" width="300">
-  </a>
+  <img align="top" src="./profile/stats.svg" alt="GitHub stats for zxsos" width="425">
+  <img align="top" src="./profile/top-languages.svg" alt="Top languages in zxsos's public repositories" width="300">
 </p>
 
 <p>
