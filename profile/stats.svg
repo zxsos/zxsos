@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="425" height="165" viewBox="0 0 425 165" fill="none" role="img" aria-labelledby="descId">
         <title id="titleId">xin's GitHub Stats, Rank: A</title>
-        <desc id="descId">Total Stars Earned: 7015, Total Commits  (last year) : 784, Total PRs: 477, Total Issues: 17, Contributed to (last year): 3</desc>
+        <desc id="descId">Total Stars Earned: 7059, Total Commits  (last year) : 784, Total PRs: 477, Total Issues: 17, Contributed to (last year): 3</desc>
         <style>:root { --profile-heading: #1f2328; --profile-text: #424e5a; --profile-accent: #0969da; --profile-border: #d1d9e0; --profile-background: #f6f8fa; } @media (prefers-color-scheme: dark) { :root { --profile-heading: #e6edf3; --profile-text: #c9d1d9; --profile-accent: #58a6ff; --profile-border: #30363d; --profile-background: #161b22; } }</style><style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -64,7 +64,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 34.02247592699026;
+        stroke-dashoffset: 34.00962036768826;
       }
     }
   
@@ -122,7 +122,7 @@
     <g class="stagger" style="animation-delay: 450ms" transform="translate(25, 0)">
       
       <text class="stat  bold" y="12.5">Total Stars Earned:</text>
-      <text class="stat  bold" x="199.01" y="12.5" data-testid="stars">7k</text>
+      <text class="stat  bold" x="199.01" y="12.5" data-testid="stars">7.1k</text>
     </g>
   </g><g transform="translate(0, 20)">
     <g class="stagger" style="animation-delay: 600ms" transform="translate(25, 0)">
