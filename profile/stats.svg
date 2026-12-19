@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="425" height="165" viewBox="0 0 425 165" fill="none" role="img" aria-labelledby="descId">
         <title id="titleId">xin's GitHub Stats, Rank: A</title>
-        <desc id="descId">Total Stars Earned: 7298, Total Commits  (last year) : 857, Total PRs: 479, Total Issues: 17, Contributed to (last year): 3</desc>
+        <desc id="descId">Total Stars Earned: 7351, Total Commits  (last year) : 857, Total PRs: 482, Total Issues: 17, Contributed to (last year): 3</desc>
         <style>:root { --profile-heading: #1f2328; --profile-text: #424e5a; --profile-accent: #0969da; --profile-border: #d1d9e0; --profile-background: #f6f8fa; } @media (prefers-color-scheme: dark) { :root { --profile-heading: #e6edf3; --profile-text: #c9d1d9; --profile-accent: #58a6ff; --profile-border: #30363d; --profile-background: #161b22; } }</style><style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -64,7 +64,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 33.088897899195324;
+        stroke-dashoffset: 33.07730297111939;
       }
     }
   
@@ -122,7 +122,7 @@
     <g class="stagger" style="animation-delay: 450ms" transform="translate(25, 0)">
       
       <text class="stat  bold" y="12.5">Total Stars Earned:</text>
-      <text class="stat  bold" x="199.01" y="12.5" data-testid="stars">7.3k</text>
+      <text class="stat  bold" x="199.01" y="12.5" data-testid="stars">7.4k</text>
     </g>
   </g><g transform="translate(0, 20)">
     <g class="stagger" style="animation-delay: 600ms" transform="translate(25, 0)">
@@ -134,7 +134,7 @@
     <g class="stagger" style="animation-delay: 750ms" transform="translate(25, 0)">
       
       <text class="stat  bold" y="12.5">Total PRs:</text>
-      <text class="stat  bold" x="199.01" y="12.5" data-testid="prs">479</text>
+      <text class="stat  bold" x="199.01" y="12.5" data-testid="prs">482</text>
     </g>
   </g><g transform="translate(0, 60)">
     <g class="stagger" style="animation-delay: 900ms" transform="translate(25, 0)">
